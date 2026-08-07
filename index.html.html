@@ -1,0 +1,4427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- ESSENCIAL PARA FUNCIONAMENTO EM CELULARES -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#0b5394">
+
+    <title>Ficha de Observação Clínica - Musicoterapia</title>
+
+    <style>
+
+        /* =========================================================
+           RESET E CONFIGURAÇÕES GERAIS
+           ========================================================= */
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            background: #eef3f8;
+            color: #1f2937;
+
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+
+        /* =========================================================
+           CONTAINER PRINCIPAL
+           ========================================================= */
+
+        .app {
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+            background: #ffffff;
+
+            min-height: 100vh;
+
+            padding: 20px;
+        }
+
+
+        /* =========================================================
+           CABEÇALHO
+           ========================================================= */
+
+        .header {
+            width: 100%;
+            text-align: center;
+
+            margin-bottom: 20px;
+        }
+
+        .header-title {
+            margin: 0;
+
+            color: #0b5394;
+
+            font-size: 28px;
+            line-height: 1.25;
+            font-weight: 700;
+
+            letter-spacing: -0.3px;
+        }
+
+        .header-subtitle {
+            margin: 8px 0 0 0;
+
+            color: #64748b;
+
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+
+        /* =========================================================
+           IDENTIFICAÇÃO
+           ========================================================= */
+
+        .section {
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            width: 100%;
+
+            margin: 0 0 16px 0;
+
+            padding: 13px 16px;
+
+            background: #0b5394;
+            color: #ffffff;
+
+            border-radius: 10px;
+
+            font-size: 18px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .section-title-icon {
+            width: 28px;
+            height: 28px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255,255,255,0.18);
+
+            border-radius: 50%;
+
+            flex-shrink: 0;
+        }
+
+
+        /* =========================================================
+           GRID DE IDENTIFICAÇÃO
+           ========================================================= */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 16px;
+        }
+
+        .form-group {
+            width: 100%;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+
+            margin: 0 0 7px 0;
+
+            color: #334155;
+
+            font-size: 14px;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+
+        /* =========================================================
+           INPUTS
+           ========================================================= */
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+
+            display: block;
+
+            width: 100%;
+
+            border: 1px solid #cbd5e1;
+
+            background: #ffffff;
+
+            color: #1e293b;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 16px;
+
+            line-height: 1.4;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-input,
+        .form-select {
+            min-height: 48px;
+
+            padding: 11px 13px;
+        }
+
+        .form-textarea {
+            min-height: 110px;
+
+            padding: 12px 13px;
+
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+
+            border-color: #0b5394;
+
+            box-shadow:
+                0 0 0 3px rgba(11, 83, 148, 0.12);
+
+            background: #ffffff;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: #94a3b8;
+        }
+
+
+        /* =========================================================
+           DATA E IDADE
+           ========================================================= */
+
+        .input-hint {
+            display: block;
+
+            margin-top: 5px;
+
+            color: #64748b;
+
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+
+        /* =========================================================
+           BARRA DE PROGRESSO
+           ========================================================= */
+
+        .progress-wrapper {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            width: 100%;
+
+            margin-bottom: 24px;
+
+            padding: 12px 14px;
+
+            background:
+                rgba(255,255,255,0.96);
+
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 12px rgba(15,23,42,0.08);
+        }
+
+        .progress-header {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-bottom: 8px;
+        }
+
+        .progress-label {
+
+            color: #334155;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .progress-value {
+
+            color: #0b5394;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .progress-track {
+
+            width: 100%;
+
+            height: 10px;
+
+            overflow: hidden;
+
+            background: #e2e8f0;
+
+            border-radius: 999px;
+        }
+
+        .progress-fill {
+
+            width: 0%;
+
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #0b5394,
+                    #1d75b9
+                );
+
+            border-radius: 999px;
+
+            transition:
+                width 0.3s ease;
+        }
+
+
+        /* =========================================================
+           INDICADOR DE SEÇÃO
+           ========================================================= */
+
+        .section-progress {
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin: -4px 0 14px 0;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+        .section-progress strong {
+            color: #0b5394;
+        }
+
+
+        /* =========================================================
+           CARDS DOS ITENS
+           ========================================================= */
+
+        .items-container {
+            width: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+        }
+
+        .item-card {
+
+            width: 100%;
+
+            background: #ffffff;
+
+            border: 1px solid #dbe3ec;
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            box-shadow:
+                0 2px 7px rgba(15,23,42,0.05);
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.1s ease;
+        }
+
+        .item-card:focus-within {
+
+            border-color: #8eb8dc;
+
+            box-shadow:
+                0 3px 12px rgba(11,83,148,0.10);
+        }
+
+        .item-number {
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-width: 30px;
+            height: 30px;
+
+            padding: 0 8px;
+
+            margin-bottom: 10px;
+
+            background: #e8f1f9;
+
+            color: #0b5394;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .item-title {
+
+            width: 100%;
+
+            margin: 0 0 14px 0;
+
+            color: #1e293b;
+
+            font-size: 16px;
+            line-height: 1.45;
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           OPÇÕES DE RESPOSTA
+           ========================================================= */
+
+        .answer-options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 9px;
+
+            width: 100%;
+        }
+
+        .answer-option {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-height: 48px;
+
+            padding: 9px 8px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            user-select: none;
+
+            -webkit-user-select: none;
+
+            border: 1px solid transparent;
+
+            transition:
+                transform 0.1s ease,
+                border-color 0.2s ease,
+                background 0.2s ease;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            text-align: center;
+        }
+
+        .answer-option:active {
+            transform: scale(0.98);
+        }
+
+        .answer-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+        .answer-option span {
+            display: block;
+
+            width: 100%;
+        }
+
+        .answer-sim {
+
+            background: #e8f5eb;
+
+            color: #166534;
+
+            border-color: #c8e6cf;
+        }
+
+        .answer-parcial {
+
+            background: #fff8df;
+
+            color: #92400e;
+
+            border-color: #f4df9c;
+        }
+
+        .answer-nao {
+
+            background: #fdecec;
+
+            color: #991b1b;
+
+            border-color: #f3caca;
+        }
+
+        .answer-option.selected {
+
+            box-shadow:
+                0 0 0 3px rgba(11,83,148,0.15);
+
+            border-color: #0b5394;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================================
+           OBSERVAÇÕES
+           ========================================================= */
+
+        .observations-box {
+
+            margin-top: 16px;
+
+            padding: 14px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 10px;
+        }
+
+        .observations-title {
+
+            margin: 0 0 8px 0;
+
+            color: #334155;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           RESUMO CLÍNICO
+           ========================================================= */
+
+        .summary-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 16px;
+        }
+
+        .summary-card {
+
+            width: 100%;
+
+            padding: 16px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 12px;
+        }
+
+        .summary-card-title {
+
+            margin: 0 0 14px 0;
+
+            color: #0b5394;
+
+            font-size: 15px;
+            line-height: 1.4;
+            font-weight: 800;
+        }
+
+        .radio-list,
+        .check-list {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 9px;
+        }
+
+        .radio-label,
+        .check-label {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            min-height: 38px;
+
+            margin: 0;
+
+            padding: 8px 10px;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            border: 1px solid #e2e8f0;
+
+            cursor: pointer;
+
+            color: #334155;
+
+            font-size: 14px;
+
+            font-weight: 500;
+        }
+
+        .radio-label input,
+        .check-label input {
+
+            width: 20px;
+            height: 20px;
+
+            margin: 0;
+
+            flex-shrink: 0;
+
+            accent-color: #0b5394;
+        }
+
+
+        /* =========================================================
+           PAINEL DE RESULTADO
+           ========================================================= */
+
+        .result-panel {
+
+            margin-top: 20px;
+
+            padding: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f0f7fc,
+                    #f8fbfe
+                );
+
+            border: 1px solid #cfe0ee;
+
+            border-radius: 12px;
+        }
+
+        .result-title {
+
+            margin: 0 0 12px 0;
+
+            color: #0b5394;
+
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .result-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 10px;
+        }
+
+        .result-box {
+
+            padding: 12px;
+
+            background: #ffffff;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 9px;
+
+            text-align: center;
+        }
+
+        .result-number {
+
+            display: block;
+
+            color: #0b5394;
+
+            font-size: 24px;
+            font-weight: 800;
+
+            line-height: 1.2;
+        }
+
+        .result-label {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: #64748b;
+
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+
+        /* =========================================================
+           BOTÕES
+           ========================================================= */
+
+        .actions {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 12px;
+
+            margin-top: 28px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .button {
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 52px;
+
+            padding: 12px 18px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            text-align: center;
+
+            transition:
+                transform 0.1s ease,
+                opacity 0.2s ease;
+        }
+
+        .button:active {
+            transform: scale(0.98);
+        }
+
+        .button-primary {
+
+            background: #0b5394;
+
+            color: #ffffff;
+        }
+
+        .button-secondary {
+
+            background: #e8eef5;
+
+            color: #334155;
+        }
+
+        .button-success {
+
+            background: #198754;
+
+            color: #ffffff;
+        }
+
+        .button-danger {
+
+            background: #dc3545;
+
+            color: #ffffff;
+        }
+
+
+        /* =========================================================
+           MENSAGENS
+           ========================================================= */
+
+        .message {
+
+            position: fixed;
+
+            left: 50%;
+
+            bottom: 20px;
+
+            z-index: 9999;
+
+            width: calc(100% - 30px);
+
+            max-width: 450px;
+
+            padding: 13px 16px;
+
+            transform:
+                translateX(-50%)
+                translateY(120px);
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            background: #1e293b;
+
+            color: #ffffff;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.18);
+
+            transition:
+                transform 0.3s ease,
+                opacity 0.3s ease;
+        }
+
+        .message.show {
+
+            transform:
+                translateX(-50%)
+                translateY(0);
+
+            opacity: 1;
+        }
+
+
+        /* =========================================================
+           RODAPÉ
+           ========================================================= */
+
+        .footer {
+
+            margin-top: 30px;
+
+            padding-top: 18px;
+
+            border-top: 1px solid #e2e8f0;
+
+            color: #64748b;
+
+            text-align: center;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================================================
+           DESKTOP
+           ========================================================= */
+
+        @media (min-width: 769px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .container {
+
+                min-height: auto;
+
+                border-radius: 16px;
+
+                box-shadow:
+                    0 8px 35px rgba(15,23,42,0.08);
+            }
+
+            .item-card:hover {
+
+                border-color: #b8cde0;
+
+                box-shadow:
+                    0 4px 14px rgba(15,23,42,0.08);
+            }
+        }
+
+
+        /* =========================================================
+           TABLETS
+           ========================================================= */
+
+        @media (max-width: 768px) {
+
+            .container {
+                padding: 16px;
+            }
+
+            .header-title {
+                font-size: 23px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .result-grid {
+                grid-template-columns:
+                    repeat(3, minmax(0, 1fr));
+            }
+        }
+
+
+        /* =========================================================
+           CELULARES
+           ========================================================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 0;
+                background: #ffffff;
+            }
+
+            .container {
+                padding: 12px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .header {
+                padding: 8px 4px 4px 4px;
+            }
+
+            .header-title {
+                font-size: 20px;
+            }
+
+            .header-subtitle {
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 16px;
+                padding: 12px;
+            }
+
+            .progress-wrapper {
+                top: 0;
+
+                margin-left: -2px;
+                margin-right: -2px;
+
+                width: calc(100% + 4px);
+
+                border-radius: 10px;
+            }
+
+            .answer-options {
+
+                grid-template-columns: 1fr;
+
+                gap: 8px;
+            }
+
+            .answer-option {
+
+                justify-content: flex-start;
+
+                min-height: 50px;
+
+                padding: 12px 13px;
+
+                text-align: left;
+            }
+
+            .item-card {
+                padding: 13px;
+            }
+
+            .item-title {
+                font-size: 15px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button {
+                min-height: 54px;
+                font-size: 16px;
+            }
+        }
+
+
+        /* =========================================================
+           CELULARES MUITO PEQUENOS
+           ========================================================= */
+
+        @media (max-width: 380px) {
+
+            .container {
+                padding: 10px;
+            }
+
+            .header-title {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 15px;
+            }
+
+            .item-title {
+                font-size: 14px;
+            }
+
+            .form-input,
+            .form-select,
+            .form-textarea {
+                font-size: 16px;
+            }
+
+            .progress-label,
+            .progress-value {
+                font-size: 11px;
+            }
+        }
+
+
+        /* =========================================================
+           ACESSIBILIDADE
+           ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                scroll-behavior: auto !important;
+
+                transition-duration: 0.01ms !important;
+
+                animation-duration: 0.01ms !important;
+
+                animation-iteration-count: 1 !important;
+            }
+        }
+
+
+        /* =========================================================
+           IMPRESSÃO / PDF
+           ========================================================= */
+
+        @media print {
+
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            html,
+            body {
+
+                width: 100%;
+
+                background: #ffffff !important;
+
+                padding: 0 !important;
+
+                margin: 0 !important;
+            }
+
+            .container {
+
+                width: 100% !important;
+
+                max-width: none !important;
+
+                margin: 0 !important;
+
+                padding: 0 !important;
+
+                box-shadow: none !important;
+
+                border: none !important;
+            }
+
+            .progress-wrapper {
+
+                position: static !important;
+
+                box-shadow: none !important;
+
+                border: 1px solid #ddd !important;
+            }
+
+            .actions,
+            .message {
+
+                display: none !important;
+            }
+
+            .item-card {
+
+                break-inside: avoid;
+
+                page-break-inside: avoid;
+
+                box-shadow: none !important;
+            }
+
+            .section {
+
+                break-inside: auto;
+
+                page-break-inside: auto;
+            }
+
+            .answer-option {
+
+                print-color-adjust: exact;
+
+                -webkit-print-color-adjust: exact;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <main class="container">
+
+        <!-- =====================================================
+             CABEÇALHO
+             ===================================================== -->
+
+        <header class="header">
+
+            <h1 class="header-title">
+                FICHA DE OBSERVAÇÃO CLÍNICA INICIAL
+            </h1>
+
+            <p class="header-subtitle">
+                MUSICOTERAPIA
+            </p>
+
+        </header>
+
+
+        <!-- =====================================================
+             BARRA DE PROGRESSO
+             ===================================================== -->
+
+        <div class="progress-wrapper">
+
+            <div class="progress-header">
+
+                <span class="progress-label">
+                    Progresso da avaliação
+                </span>
+
+                <span
+                    class="progress-value"
+                    id="progressValue">
+                    0%
+                </span>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             IDENTIFICAÇÃO DO PACIENTE
+             ===================================================== -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+
+                <span class="section-title-icon">
+                    👤
+                </span>
+
+                Identificação do Paciente
+
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <!-- PACIENTE -->
+
+                <div class="form-group full">
+
+                    <label
+                        class="form-label"
+                        for="paciente">
+
+                        Paciente
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        class="form-input"
+                        type="text"
+                        id="paciente"
+                        name="paciente"
+                        autocomplete="name"
+                        placeholder="Nome completo do paciente">
+
+                </div>
+
+
+                <!-- DATA -->
+
+                <div class="form-group">
+
+                    <label
+                        class="form-label"
+                        for="data">
+
+                        Data da avaliação
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        class="form-input"
+                        type="date"
+                        id="data"
+                        name="data">
+
+                </div>
+
+
+                <!-- IDADE -->
+
+                <div class="form-group">
+
+                    <label
+                        class="form-label"
+                        for="idade">
+
+                        Idade
+
+                    </label>
+
+                    <input
+                        class="form-input"
+                        type="number"
+                        id="idade"
+                        name="idade"
+                        min="0"
+                        max="120"
+                        inputmode="numeric"
+                        placeholder="Idade">
+
+                </div>
+
+
+                <!-- DIAGNÓSTICO -->
+
+                <div class="form-group full">
+
+                    <label
+                        class="form-label"
+                        for="diagnostico">
+
+                        Diagnóstico
+
+                    </label>
+
+                    <input
+                        class="form-input"
+                        type="text"
+                        id="diagnostico"
+                        name="diagnostico"
+                        placeholder="Ex.: TEA, TDAH, atraso no desenvolvimento">
+
+                </div>
+
+
+                <!-- MUSICOTERAPEUTA -->
+
+                <div class="form-group">
+
+                    <label
+                        class="form-label"
+                        for="musicoterapeuta">
+
+                        Musicoterapeuta
+
+                    </label>
+
+                    <input
+                        class="form-input"
+                        type="text"
+                        id="musicoterapeuta"
+                        name="musicoterapeuta"
+                        placeholder="Nome do profissional">
+
+                </div>
+
+
+                <!-- DURAÇÃO -->
+
+                <div class="form-group">
+
+                    <label
+                        class="form-label"
+                        for="duracao">
+
+                        Duração da sessão (minutos)
+
+                    </label>
+
+                    <input
+                        class="form-input"
+                        type="number"
+                        id="duracao"
+                        name="duracao"
+                        min="1"
+                        max="300"
+                        inputmode="numeric"
+                        placeholder="Ex.: 50">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CONTEÚDO DINÂMICO DA AVALIAÇÃO
+             A PARTE 2 CONTINUARÁ AQUI
+             ===================================================== -->
+
+        <div id="avaliacaoContainer"></div>
+
+
+        <!-- =====================================================
+             RESUMO CLÍNICO
+             ===================================================== -->
+
+        <section
+            class="section"
+            id="resumoClinico">
+
+            <h2 class="section-title">
+
+                <span class="section-title-icon">
+                    📋
+                </span>
+
+                Resumo Clínico
+
+            </h2>
+
+
+            <div class="summary-grid">
+
+
+                <!-- COMUNICAÇÃO -->
+
+                <div class="summary-card">
+
+                    <h3 class="summary-card-title">
+                        Nível de comunicação
+                    </h3>
+
+                    <div class="radio-list">
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="comunicacao"
+                                value="Excelente">
+
+                            <span>
+                                Excelente
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="comunicacao"
+                                value="Bom">
+
+                            <span>
+                                Bom
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="comunicacao"
+                                value="Regular">
+
+                            <span>
+                                Regular
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="comunicacao"
+                                value="Baixo">
+
+                            <span>
+                                Baixo
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INTERAÇÃO SOCIAL -->
+
+                <div class="summary-card">
+
+                    <h3 class="summary-card-title">
+                        Nível de interação social
+                    </h3>
+
+                    <div class="radio-list">
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="social"
+                                value="Excelente">
+
+                            <span>
+                                Excelente
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="social"
+                                value="Bom">
+
+                            <span>
+                                Bom
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="social"
+                                value="Regular">
+
+                            <span>
+                                Regular
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="social"
+                                value="Baixo">
+
+                            <span>
+                                Baixo
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ATENÇÃO -->
+
+                <div class="summary-card">
+
+                    <h3 class="summary-card-title">
+                        Nível de atenção
+                    </h3>
+
+                    <div class="radio-list">
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="atencao"
+                                value="Excelente">
+
+                            <span>
+                                Excelente
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="atencao"
+                                value="Bom">
+
+                            <span>
+                                Bom
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="atencao"
+                                value="Regular">
+
+                            <span>
+                                Regular
+                            </span>
+
+                        </label>
+
+
+                        <label class="radio-label">
+
+                            <input
+                                type="radio"
+                                name="atencao"
+                                value="Baixo">
+
+                            <span>
+                                Baixo
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DEMANDAS PRIORITÁRIAS -->
+
+                <div class="summary-card">
+
+                    <h3 class="summary-card-title">
+                        Demandas prioritárias
+                    </h3>
+
+                    <div class="check-list">
+
+                        <label class="check-label">
+
+                            <input
+                                type="checkbox"
+                                name="demanda"
+                                value="Comunicação">
+
+                            <span>
+                                Comunicação
+                            </span>
+
+                        </label>
+
+
+                        <label class="check-label">
+
+                            <input
+                                type="checkbox"
+                                name="demanda"
+                                value="Atenção">
+
+                            <span>
+                                Atenção
+                            </span>
+
+                        </label>
+
+
+                        <label class="check-label">
+
+                            <input
+                                type="checkbox"
+                                name="demanda"
+                                value="Coordenação motora">
+
+                            <span>
+                                Coordenação motora
+                            </span>
+
+                        </label>
+
+
+                        <label class="check-label">
+
+                            <input
+                                type="checkbox"
+                                name="demanda"
+                                value="Interação social">
+
+                            <span>
+                                Interação social
+                            </span>
+
+                        </label>
+
+
+                        <label class="check-label">
+
+                            <input
+                                type="checkbox"
+                                name="demanda"
+                                value="Autorregulação">
+
+                            <span>
+                                Autorregulação
+                            </span>
+
+                        </label>
+
+
+                        <label class="check-label">
+
+                            <input
+                                type="checkbox"
+                                name="demanda"
+                                value="Linguagem">
+
+                            <span>
+                                Linguagem
+                            </span>
+
+                        </label>
+
+
+                        <label class="check-label">
+
+                            <input
+                                type="checkbox"
+                                name="demanda"
+                                value="Cognição">
+
+                            <span>
+                                Cognição
+                            </span>
+
+                        </label>
+
+
+                        <label class="check-label">
+
+                            <input
+                                type="checkbox"
+                                name="demanda"
+                                value="Musicalidade">
+
+                            <span>
+                                Musicalidade
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 OBSERVAÇÃO CLÍNICA GERAL
+                 ================================================= -->
+
+            <div class="observations-box">
+
+                <h3 class="observations-title">
+                    Observações clínicas gerais
+                </h3>
+
+                <textarea
+                    class="form-textarea"
+                    id="observacaoGeral"
+                    name="observacaoGeral"
+                    placeholder="Registre aqui observações clínicas relevantes..."></textarea>
+
+            </div>
+
+
+            <!-- =================================================
+                 RESULTADOS
+                 ================================================= -->
+
+            <div class="result-panel">
+
+                <h3 class="result-title">
+                    Progresso da avaliação
+                </h3>
+
+                <div class="result-grid">
+
+                    <div class="result-box">
+
+                        <span
+                            class="result-number"
+                            id="totalItens">
+                            39
+                        </span>
+
+                        <span class="result-label">
+                            Total de itens
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-box">
+
+                        <span
+                            class="result-number"
+                            id="itensRespondidos">
+                            0
+                        </span>
+
+                        <span class="result-label">
+                            Respondidos
+                        </span>
+
+                    </div>
+
+
+                    <div class="result-box">
+
+                        <span
+                            class="result-number"
+                            id="itensPendentes">
+                            39
+                        </span>
+
+                        <span class="result-label">
+                            Pendentes
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             BOTÕES
+             ===================================================== -->
+
+        <div class="actions">
+
+            <button
+                type="button"
+                class="button button-secondary"
+                id="btnLimpar">
+
+                🗑️
+                Limpar formulário
+
+            </button>
+
+
+            <button
+                type="button"
+                class="button button-success"
+                id="btnSalvar">
+
+                💾
+                Salvar avaliação
+
+            </button>
+
+
+            <button
+                type="button"
+                class="button button-primary"
+                id="btnImprimir">
+
+                📄
+                Exportar para PDF
+
+            </button>
+
+
+            <button
+                type="button"
+                class="button button-secondary"
+                id="btnTopo">
+
+                ↑
+                Voltar ao topo
+
+            </button>
+
+        </div>
+
+
+        <!-- =====================================================
+             RODAPÉ
+             ===================================================== -->
+
+        <footer class="footer">
+
+            Ficha de Observação Clínica Inicial – Musicoterapia
+
+            <br>
+
+            Helmer Pinheiro - Documento de uso profissional.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =============================================================
+     MENSAGEM TEMPORÁRIA
+     ============================================================= -->
+
+<div
+    class="message"
+    id="message">
+
+    Dados salvos.
+
+</div>
+
+
+<!-- =============================================================
+     JAVASCRIPT — PARTE 1
+     CONFIGURAÇÕES INICIAIS
+     ============================================================= -->
+
+<script>
+
+    "use strict";
+
+
+    /* =========================================================
+       CONFIGURAÇÕES GERAIS
+       ========================================================= */
+
+    const STORAGE_KEY =
+        "ficha_observacional_musicoterapia_v2";
+
+
+    const TOTAL_ITENS =
+        39;
+
+
+    /* =========================================================
+       ELEMENTOS PRINCIPAIS
+       ========================================================= */
+
+    const avaliacaoContainer =
+        document.getElementById(
+            "avaliacaoContainer"
+        );
+
+
+    const progressFill =
+        document.getElementById(
+            "progressFill"
+        );
+
+
+    const progressValue =
+        document.getElementById(
+            "progressValue"
+        );
+
+
+    const itensRespondidos =
+        document.getElementById(
+            "itensRespondidos"
+        );
+
+
+    const itensPendentes =
+        document.getElementById(
+            "itensPendentes"
+        );
+
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    /* =========================================================
+       FUNÇÃO DE MENSAGEM
+       ========================================================= */
+
+    let messageTimer = null;
+
+
+    function mostrarMensagem(texto) {
+
+        if (!message) {
+            return;
+        }
+
+
+        message.textContent =
+            texto;
+
+
+        message.classList.add(
+            "show"
+        );
+
+
+        clearTimeout(
+            messageTimer
+        );
+
+
+        messageTimer =
+            setTimeout(
+                function() {
+
+                    message.classList.remove(
+                        "show"
+                    );
+
+                },
+                2200
+            );
+
+    }
+
+
+    /* =========================================================
+       DATA ATUAL
+       ========================================================= */
+
+    function colocarDataAtual() {
+
+        const campo =
+            document.getElementById(
+                "data"
+            );
+
+
+        if (!campo) {
+            return;
+        }
+
+
+        if (campo.value) {
+            return;
+        }
+
+
+        const agora =
+            new Date();
+
+
+        const ano =
+            agora.getFullYear();
+
+
+        const mes =
+            String(
+                agora.getMonth() + 1
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const dia =
+            String(
+                agora.getDate()
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        campo.value =
+            `${ano}-${mes}-${dia}`;
+
+    }
+
+
+    /* =========================================================
+       ATUALIZAÇÃO DA BARRA
+       ========================================================= */
+
+    function atualizarProgresso() {
+
+        const respostas =
+            document.querySelectorAll(
+                'input[type="radio"][data-item]'
+            );
+
+
+        const itensMarcados =
+            new Set();
+
+
+        respostas.forEach(
+            function(radio) {
+
+                if (
+                    radio.checked &&
+                    radio.dataset.item
+                ) {
+
+                    itensMarcados.add(
+                        radio.dataset.item
+                    );
+
+                }
+
+            }
+        );
+
+
+        const respondidos =
+            itensMarcados.size;
+
+
+        const pendentes =
+            Math.max(
+                0,
+                TOTAL_ITENS - respondidos
+            );
+
+
+        const percentual =
+            TOTAL_ITENS > 0
+                ? Math.round(
+                    (respondidos /
+                        TOTAL_ITENS) * 100
+                  )
+                : 0;
+
+
+        if (progressFill) {
+
+            progressFill.style.width =
+                percentual + "%";
+
+        }
+
+
+        if (progressValue) {
+
+            progressValue.textContent =
+                percentual + "%";
+
+        }
+
+
+        if (itensRespondidos) {
+
+            itensRespondidos.textContent =
+                respondidos;
+
+        }
+
+
+        if (itensPendentes) {
+
+            itensPendentes.textContent =
+                pendentes;
+
+        }
+
+    }
+
+
+    /* =========================================================
+       EVENTO GENÉRICO PARA ALTERAÇÕES
+       ========================================================= */
+
+    document.addEventListener(
+        "change",
+        function(event) {
+
+            if (
+                event.target.matches(
+                    'input[type="radio"]'
+                )
+            ) {
+
+                atualizarProgresso();
+
+                salvarAutomaticamente();
+
+            }
+
+
+            if (
+                event.target.matches(
+                    'input[type="checkbox"]'
+                )
+            ) {
+
+                salvarAutomaticamente();
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       INICIALIZAÇÃO
+       ========================================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            colocarDataAtual();
+
+            atualizarProgresso();
+
+        }
+    );
+
+</script>
+
+<!-- =============================================================
+     FIM DA PARTE 1
+     ============================================================= -->
+
+<!-- =============================================================
+     PARTE 2 — ITENS COMPLETOS DA FICHA
+     ============================================================= -->
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   ESTRUTURA COMPLETA DA AVALIAÇÃO
+   6 SEÇÕES / 39 ITENS
+   ========================================================= */
+
+const secoes = [
+
+    {
+        id: "acolhimento",
+        titulo: "1. ACOLHIMENTO (0–5 MIN)",
+        icone: "👋",
+
+        itens: [
+
+            "Entra espontaneamente",
+
+            "Aceita separar-se do acompanhante",
+
+            "Explora o ambiente",
+
+            "Mantém contato visual",
+
+            "Responde ao nome",
+
+            "Aceita aproximação do terapeuta",
+
+            "Demonstra curiosidade"
+
+        ]
+    },
+
+
+    {
+        id: "instrumentos",
+        titulo: "2. EXPLORAÇÃO DOS INSTRUMENTOS (5–15 MIN)",
+        icone: "🎵",
+
+        itens: [
+
+            "Escolhe instrumentos espontaneamente",
+
+            "Explora diferentes sons",
+
+            "Mantém interesse na atividade",
+
+            "Compartilha materiais",
+
+            "Imita sons",
+
+            "Imita ritmos",
+
+            "Demonstra criatividade"
+
+        ]
+    },
+
+
+    {
+        id: "comunicacao",
+        titulo: "3. COMUNICAÇÃO E INTERAÇÃO (15–30 MIN)",
+        icone: "💬",
+
+        itens: [
+
+            "Compartilha atenção",
+
+            "Inicia interação",
+
+            "Responde a solicitações",
+
+            "Faz escolhas",
+
+            "Utiliza gestos",
+
+            "Utiliza fala",
+
+            "Solicita ajuda",
+
+            "Mantém diálogo"
+
+        ]
+    },
+
+
+    {
+        id: "cognicao",
+        titulo: "4. COGNIÇÃO E ATENÇÃO (30–40 MIN)",
+        icone: "🧠",
+
+        itens: [
+
+            "Compreende comandos simples",
+
+            "Compreende comandos complexos",
+
+            "Mantém atenção",
+
+            "Aguarda sua vez",
+
+            "Finaliza atividades",
+
+            "Resolve problemas simples"
+
+        ]
+    },
+
+
+    {
+        id: "sensorial",
+        titulo: "5. SENSORIAL E MOTOR (40–45 MIN)",
+        icone: "🎹",
+
+        itens: [
+
+            "Coordenação motora fina",
+
+            "Coordenação motora ampla",
+
+            "Coordenação bilateral",
+
+            "Planejamento motor",
+
+            "Tolera sons",
+
+            "Busca estímulos sonoros",
+
+            "Apresenta estereotipias"
+
+        ]
+    },
+
+
+    {
+        id: "encerramento",
+        titulo: "6. ENCERRAMENTO (45–50 MIN)",
+        icone: "🏁",
+
+        itens: [
+
+            "Aceita o término da sessão",
+
+            "Organiza os materiais",
+
+            "Despede-se espontaneamente",
+
+            "Sai tranquilamente"
+
+        ]
+    }
+
+];
+
+
+/* =========================================================
+   VERIFICAÇÃO DE SEGURANÇA
+   ========================================================= */
+
+let quantidadeItens = 0;
+
+
+secoes.forEach(
+    function(secao) {
+
+        quantidadeItens +=
+            secao.itens.length;
+
+    }
+);
+
+
+/*
+   A ficha original possui 39 itens.
+   Esta verificação evita que uma alteração futura
+   quebre a barra de progresso.
+*/
+
+if (quantidadeItens !== 39) {
+
+    console.warn(
+        "Atenção: quantidade de itens diferente de 39.",
+        quantidadeItens
+    );
+
+}
+
+
+/* =========================================================
+   FUNÇÃO PARA ESCAPAR HTML
+   ========================================================= */
+
+function escaparHTML(valor) {
+
+    if (
+        valor === null ||
+        valor === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(valor)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =========================================================
+   GERAÇÃO DOS CARDS
+   ========================================================= */
+
+function gerarAvaliacao() {
+
+    if (!avaliacaoContainer) {
+        return;
+    }
+
+
+    let html = "";
+
+
+    secoes.forEach(
+        function(secao, indiceSecao) {
+
+            const numeroSecao =
+                indiceSecao + 1;
+
+
+            html += `
+
+                <section
+                    class="section"
+                    id="secao-${secao.id}">
+
+                    <h2 class="section-title">
+
+                        <span
+                            class="section-title-icon">
+
+                            ${secao.icone}
+
+                        </span>
+
+                        <span>
+
+                            ${escaparHTML(
+                                secao.titulo
+                            )}
+
+                        </span>
+
+                    </h2>
+
+
+                    <div
+                        class="section-progress">
+
+                        <span>
+
+                            Seção ${numeroSecao}
+                            de ${secoes.length}
+
+                        </span>
+
+                        <strong
+                            id="section-count-${secao.id}">
+
+                            0/${secao.itens.length}
+
+                        </strong>
+
+                    </div>
+
+
+                    <div
+                        class="items-container">
+            `;
+
+
+            secao.itens.forEach(
+                function(item, indiceItem) {
+
+                    const numeroGlobal =
+                        obterNumeroGlobal(
+                            indiceSecao,
+                            indiceItem
+                        );
+
+
+                    const itemId =
+                        `item_${indiceSecao}_${indiceItem}`;
+
+
+                    const nomeRadio =
+                        `resposta_${itemId}`;
+
+
+                    html += `
+
+                        <article
+                            class="item-card"
+                            data-item-card="${itemId}">
+
+
+                            <div
+                                class="item-number">
+
+                                ITEM ${numeroGlobal}
+
+                            </div>
+
+
+                            <h3
+                                class="item-title">
+
+                                ${escaparHTML(item)}
+
+                            </h3>
+
+
+                            <div
+                                class="answer-options">
+
+
+                                <!-- SIM -->
+
+                                <label
+                                    class="answer-option answer-sim"
+                                    data-answer-option>
+
+                                    <input
+                                        type="radio"
+                                        name="${nomeRadio}"
+                                        value="sim"
+                                        data-item="${itemId}"
+                                        data-secao="${secao.id}"
+                                        data-indice="${indiceItem}">
+
+                                    <span>
+                                        ✅ Sim
+                                    </span>
+
+                                </label>
+
+
+                                <!-- PARCIALMENTE -->
+
+                                <label
+                                    class="answer-option answer-parcial"
+                                    data-answer-option>
+
+                                    <input
+                                        type="radio"
+                                        name="${nomeRadio}"
+                                        value="parcial"
+                                        data-item="${itemId}"
+                                        data-secao="${secao.id}"
+                                        data-indice="${indiceItem}">
+
+                                    <span>
+                                        ⚠️ Parcialmente
+                                    </span>
+
+                                </label>
+
+
+                                <!-- NÃO -->
+
+                                <label
+                                    class="answer-option answer-nao"
+                                    data-answer-option>
+
+                                    <input
+                                        type="radio"
+                                        name="${nomeRadio}"
+                                        value="nao"
+                                        data-item="${itemId}"
+                                        data-secao="${secao.id}"
+                                        data-indice="${indiceItem}">
+
+                                    <span>
+                                        ❌ Não
+                                    </span>
+
+                                </label>
+
+
+                            </div>
+
+
+                            <div
+                                class="item-status"
+                                aria-live="polite"
+                                style="
+                                    display:none;
+                                    margin-top:10px;
+                                    font-size:12px;
+                                    color:#64748b;
+                                ">
+
+                                Item respondido
+
+                            </div>
+
+
+                        </article>
+
+                    `;
+
+                }
+            );
+
+
+            html += `
+
+                    </div>
+
+
+                    <div
+                        class="observations-box">
+
+                        <h3
+                            class="observations-title">
+
+                            Observações da seção
+
+                        </h3>
+
+
+                        <textarea
+                            class="form-textarea section-observation"
+                            id="obs-${secao.id}"
+                            data-observacao="${secao.id}"
+                            placeholder="Registre observações específicas desta seção..."></textarea>
+
+                    </div>
+
+                </section>
+
+            `;
+
+        }
+    );
+
+
+    avaliacaoContainer.innerHTML =
+        html;
+
+
+    configurarOpcoesVisuais();
+
+
+    atualizarContadoresSecoes();
+
+
+    atualizarProgresso();
+
+}
+
+
+/* =========================================================
+   OBTÉM O NÚMERO GLOBAL DO ITEM
+   ========================================================= */
+
+function obterNumeroGlobal(
+    indiceSecao,
+    indiceItem
+) {
+
+    let numero = 0;
+
+
+    for (
+        let i = 0;
+        i < indiceSecao;
+        i++
+    ) {
+
+        numero +=
+            secoes[i].itens.length;
+
+    }
+
+
+    return numero + indiceItem + 1;
+
+}
+
+
+/* =========================================================
+   CONFIGURAÇÃO VISUAL DAS RESPOSTAS
+   ========================================================= */
+
+function configurarOpcoesVisuais() {
+
+    const radios =
+        document.querySelectorAll(
+            'input[type="radio"][data-item]'
+        );
+
+
+    radios.forEach(
+        function(radio) {
+
+            radio.addEventListener(
+                "change",
+                function() {
+
+                    atualizarVisualItem(
+                        radio
+                    );
+
+
+                    atualizarContadoresSecoes();
+
+
+                    atualizarProgresso();
+
+
+                    salvarAutomaticamente();
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ATUALIZA O VISUAL DO CARD
+   ========================================================= */
+
+function atualizarVisualItem(
+    radioSelecionado
+) {
+
+    if (!radioSelecionado) {
+        return;
+    }
+
+
+    const itemId =
+        radioSelecionado.dataset.item;
+
+
+    const card =
+        document.querySelector(
+            `[data-item-card="${itemId}"]`
+        );
+
+
+    if (!card) {
+        return;
+    }
+
+
+    const opcoes =
+        card.querySelectorAll(
+            "[data-answer-option]"
+        );
+
+
+    opcoes.forEach(
+        function(opcao) {
+
+            opcao.classList.remove(
+                "selected"
+            );
+
+        }
+    );
+
+
+    const opcaoSelecionada =
+        radioSelecionado.closest(
+            "[data-answer-option]"
+        );
+
+
+    if (opcaoSelecionada) {
+
+        opcaoSelecionada.classList.add(
+            "selected"
+        );
+
+    }
+
+
+    const status =
+        card.querySelector(
+            ".item-status"
+        );
+
+
+    if (status) {
+
+        status.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =========================================================
+   ATUALIZA TODOS OS VISUAIS APÓS CARREGAR
+   ========================================================= */
+
+function atualizarTodosVisuais() {
+
+    const radios =
+        document.querySelectorAll(
+            'input[type="radio"][data-item]'
+        );
+
+
+    radios.forEach(
+        function(radio) {
+
+            if (radio.checked) {
+
+                atualizarVisualItem(
+                    radio
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CONTADORES POR SEÇÃO
+   ========================================================= */
+
+function atualizarContadoresSecoes() {
+
+    secoes.forEach(
+        function(secao) {
+
+            const radios =
+                document.querySelectorAll(
+                    `input[type="radio"][data-secao="${secao.id}"]`
+                );
+
+
+            const itensRespondidosSecao =
+                new Set();
+
+
+            radios.forEach(
+                function(radio) {
+
+                    if (
+                        radio.checked &&
+                        radio.dataset.item
+                    ) {
+
+                        itensRespondidosSecao.add(
+                            radio.dataset.item
+                        );
+
+                    }
+
+                }
+            );
+
+
+            const contador =
+                document.getElementById(
+                    `section-count-${secao.id}`
+                );
+
+
+            if (contador) {
+
+                contador.textContent =
+                    `${itensRespondidosSecao.size}/${secao.itens.length}`;
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   RENDERIZA A AVALIAÇÃO
+   ========================================================= */
+
+gerarAvaliacao();
+
+
+/* =========================================================
+   OBSERVAÇÕES — SALVAMENTO AUTOMÁTICO
+   ========================================================= */
+
+document.addEventListener(
+    "input",
+    function(event) {
+
+        if (
+            event.target.matches(
+                "textarea"
+            ) ||
+            event.target.matches(
+                'input[type="text"]'
+            ) ||
+            event.target.matches(
+                'input[type="number"]'
+            )
+        ) {
+
+            salvarAutomaticamente();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   CAMPOS DE RESUMO
+   ========================================================= */
+
+document.addEventListener(
+    "change",
+    function(event) {
+
+        if (
+            event.target.matches(
+                'input[name="comunicacao"]'
+            ) ||
+            event.target.matches(
+                'input[name="social"]'
+            ) ||
+            event.target.matches(
+                'input[name="atencao"]'
+            ) ||
+            event.target.matches(
+                'input[name="demanda"]'
+            )
+        ) {
+
+            salvarAutomaticamente();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   FUNÇÃO PARA COLETAR OS DADOS
+   ========================================================= */
+
+function coletarDados() {
+
+    const dados = {};
+
+
+    /* =====================================================
+       IDENTIFICAÇÃO
+       ===================================================== */
+
+    dados.paciente =
+        obterValor("paciente");
+
+
+    dados.data =
+        obterValor("data");
+
+
+    dados.idade =
+        obterValor("idade");
+
+
+    dados.diagnostico =
+        obterValor("diagnostico");
+
+
+    dados.musicoterapeuta =
+        obterValor("musicoterapeuta");
+
+
+    dados.duracao =
+        obterValor("duracao");
+
+
+    /* =====================================================
+       RESUMO CLÍNICO
+       ===================================================== */
+
+    dados.comunicacao =
+        obterRadio(
+            "comunicacao"
+        );
+
+
+    dados.social =
+        obterRadio(
+            "social"
+        );
+
+
+    dados.atencao =
+        obterRadio(
+            "atencao"
+        );
+
+
+    dados.demandas =
+        obterCheckboxes(
+            "demanda"
+        );
+
+
+    dados.observacaoGeral =
+        obterValor(
+            "observacaoGeral"
+        );
+
+
+    /* =====================================================
+       RESPOSTAS DOS 39 ITENS
+       ===================================================== */
+
+    dados.respostas = {};
+
+
+    const radios =
+        document.querySelectorAll(
+            'input[type="radio"][data-item]'
+        );
+
+
+    radios.forEach(
+        function(radio) {
+
+            if (radio.checked) {
+
+                dados.respostas[
+                    radio.dataset.item
+                ] = radio.value;
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       OBSERVAÇÕES DAS SEÇÕES
+       ===================================================== */
+
+    dados.observacoesSecoes = {};
+
+
+    const observacoes =
+        document.querySelectorAll(
+            "[data-observacao]"
+        );
+
+
+    observacoes.forEach(
+        function(textarea) {
+
+            dados.observacoesSecoes[
+                textarea.dataset.observacao
+            ] = textarea.value;
+
+        }
+    );
+
+
+    /* =====================================================
+       DATA DE SALVAMENTO
+       ===================================================== */
+
+    dados.ultimaAtualizacao =
+        new Date().toISOString();
+
+
+    return dados;
+
+}
+
+
+/* =========================================================
+   OBTÉM VALOR DE UM CAMPO
+   ========================================================= */
+
+function obterValor(id) {
+
+    const elemento =
+        document.getElementById(id);
+
+
+    if (!elemento) {
+        return "";
+    }
+
+
+    return elemento.value || "";
+
+}
+
+
+/* =========================================================
+   OBTÉM RADIO
+   ========================================================= */
+
+function obterRadio(nome) {
+
+    const selecionado =
+        document.querySelector(
+            `input[name="${nome}"]:checked`
+        );
+
+
+    if (!selecionado) {
+        return "";
+    }
+
+
+    return selecionado.value || "";
+
+}
+
+
+/* =========================================================
+   OBTÉM CHECKBOXES
+   ========================================================= */
+
+function obterCheckboxes(nome) {
+
+    const selecionados =
+        document.querySelectorAll(
+            `input[name="${nome}"]:checked`
+        );
+
+
+    return Array.from(
+        selecionados
+    ).map(
+        function(input) {
+
+            return input.value;
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   SALVAMENTO AUTOMÁTICO
+   ========================================================= */
+
+function salvarAutomaticamente() {
+
+    try {
+
+        const dados =
+            coletarDados();
+
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(dados)
+        );
+
+    }
+
+    catch (erro) {
+
+        console.warn(
+            "Não foi possível salvar automaticamente:",
+            erro
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CARREGAMENTO DOS DADOS SALVOS
+   ========================================================= */
+
+function carregarDadosSalvos() {
+
+    try {
+
+        const dadosSalvos =
+            localStorage.getItem(
+                STORAGE_KEY
+            );
+
+
+        if (!dadosSalvos) {
+            return;
+        }
+
+
+        const dados =
+            JSON.parse(
+                dadosSalvos
+            );
+
+
+        if (!dados) {
+            return;
+        }
+
+
+        /* =================================================
+           IDENTIFICAÇÃO
+           ================================================= */
+
+        preencherCampo(
+            "paciente",
+            dados.paciente
+        );
+
+
+        preencherCampo(
+            "data",
+            dados.data
+        );
+
+
+        preencherCampo(
+            "idade",
+            dados.idade
+        );
+
+
+        preencherCampo(
+            "diagnostico",
+            dados.diagnostico
+        );
+
+
+        preencherCampo(
+            "musicoterapeuta",
+            dados.musicoterapeuta
+        );
+
+
+        preencherCampo(
+            "duracao",
+            dados.duracao
+        );
+
+
+        /* =================================================
+           RESUMO
+           ================================================= */
+
+        marcarRadio(
+            "comunicacao",
+            dados.comunicacao
+        );
+
+
+        marcarRadio(
+            "social",
+            dados.social
+        );
+
+
+        marcarRadio(
+            "atencao",
+            dados.atencao
+        );
+
+
+        marcarCheckboxes(
+            "demanda",
+            dados.demandas
+        );
+
+
+        preencherCampo(
+            "observacaoGeral",
+            dados.observacaoGeral
+        );
+
+
+        /* =================================================
+           RESPOSTAS
+           ================================================= */
+
+        if (
+            dados.respostas &&
+            typeof dados.respostas ===
+                "object"
+        ) {
+
+            Object.keys(
+                dados.respostas
+            ).forEach(
+                function(itemId) {
+
+                    const valor =
+                        dados.respostas[
+                            itemId
+                        ];
+
+
+                    const radio =
+                        document.querySelector(
+                            `input[data-item="${itemId}"][value="${valor}"]`
+                        );
+
+
+                    if (radio) {
+
+                        radio.checked =
+                            true;
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           OBSERVAÇÕES DAS SEÇÕES
+           ================================================= */
+
+        if (
+            dados.observacoesSecoes &&
+            typeof dados.observacoesSecoes ===
+                "object"
+        ) {
+
+            Object.keys(
+                dados.observacoesSecoes
+            ).forEach(
+                function(secaoId) {
+
+                    const campo =
+                        document.querySelector(
+                            `[data-observacao="${secaoId}"]`
+                        );
+
+
+                    if (campo) {
+
+                        campo.value =
+                            dados.observacoesSecoes[
+                                secaoId
+                            ] || "";
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        atualizarTodosVisuais();
+
+        atualizarContadoresSecoes();
+
+        atualizarProgresso();
+
+
+        mostrarMensagem(
+            "Avaliação recuperada automaticamente."
+        );
+
+    }
+
+    catch (erro) {
+
+        console.warn(
+            "Não foi possível carregar os dados:",
+            erro
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   PREENCHE CAMPO
+   ========================================================= */
+
+function preencherCampo(
+    id,
+    valor
+) {
+
+    const campo =
+        document.getElementById(id);
+
+
+    if (!campo) {
+        return;
+    }
+
+
+    campo.value =
+        valor || "";
+
+}
+
+
+/* =========================================================
+   MARCA RADIO
+   ========================================================= */
+
+function marcarRadio(
+    nome,
+    valor
+) {
+
+    if (!valor) {
+        return;
+    }
+
+
+    const radio =
+        document.querySelector(
+            `input[name="${nome}"][value="${valor}"]`
+        );
+
+
+    if (radio) {
+
+        radio.checked =
+            true;
+
+    }
+
+}
+
+
+/* =========================================================
+   MARCA CHECKBOXES
+   ========================================================= */
+
+function marcarCheckboxes(
+    nome,
+    valores
+) {
+
+    if (
+        !Array.isArray(valores)
+    ) {
+
+        return;
+
+    }
+
+
+    valores.forEach(
+        function(valor) {
+
+            const checkbox =
+                document.querySelector(
+                    `input[name="${nome}"][value="${valor}"]`
+                );
+
+
+            if (checkbox) {
+
+                checkbox.checked =
+                    true;
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   FINAL DA PARTE 2
+   ========================================================= */
+
+</script>
+
+<!-- =============================================================
+<!-- =============================================================
+     PARTE 3 — FINALIZAÇÃO DO SISTEMA
+     ============================================================= -->
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   RECUPERAÇÃO AUTOMÁTICA
+   ========================================================= */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        carregarDadosSalvos();
+
+        atualizarTodosVisuais();
+
+        atualizarContadoresSecoes();
+
+        atualizarProgresso();
+
+    }
+);
+
+
+/* =========================================================
+   SALVAR MANUALMENTE
+   ========================================================= */
+
+function salvarAvaliacao() {
+
+    try {
+
+        const dados =
+            coletarDados();
+
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(dados)
+        );
+
+
+        mostrarMensagem(
+            "✅ Avaliação salva com sucesso."
+        );
+
+
+    } catch (erro) {
+
+        console.error(
+            "Erro ao salvar avaliação:",
+            erro
+        );
+
+
+        mostrarMensagem(
+            "Não foi possível salvar os dados."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   LIMPAR FORMULÁRIO
+   ========================================================= */
+
+function limparFormulario() {
+
+    const confirmar =
+        window.confirm(
+            "Tem certeza que deseja limpar toda a avaliação? Esta ação apagará os dados salvos neste dispositivo."
+        );
+
+
+    if (!confirmar) {
+
+        return;
+
+    }
+
+
+    try {
+
+        localStorage.removeItem(
+            STORAGE_KEY
+        );
+
+
+    } catch (erro) {
+
+        console.warn(
+            "Não foi possível remover os dados:",
+            erro
+        );
+
+    }
+
+
+    const formulario =
+        document.querySelector(
+            ".container"
+        );
+
+
+    if (formulario) {
+
+        const campos =
+            formulario.querySelectorAll(
+                "input, textarea, select"
+            );
+
+
+        campos.forEach(
+            function(campo) {
+
+                if (
+                    campo.type === "radio" ||
+                    campo.type === "checkbox"
+                ) {
+
+                    campo.checked =
+                        false;
+
+                }
+
+                else {
+
+                    campo.value =
+                        "";
+
+                }
+
+            }
+        );
+
+    }
+
+
+    colocarDataAtual();
+
+
+    atualizarTodosVisuais();
+
+    atualizarContadoresSecoes();
+
+    atualizarProgresso();
+
+
+    mostrarMensagem(
+        "🗑️ Formulário limpo."
+    );
+
+}
+
+
+/* =========================================================
+   EXPORTAÇÃO / IMPRESSÃO
+   ========================================================= */
+
+function exportarPDF() {
+
+    /*
+       O navegador do celular abrirá a tela nativa
+       de impressão/compartilhamento.
+
+       No Android:
+       Chrome → Imprimir → Salvar como PDF.
+
+       No iPhone:
+       Compartilhar/Imprimir → gesto de ampliar
+       a prévia → Compartilhar → Salvar em Arquivos.
+    */
+
+
+    salvarAutomaticamente();
+
+
+    setTimeout(
+        function() {
+
+            window.print();
+
+        },
+        150
+    );
+
+}
+
+
+/* =========================================================
+   VOLTAR AO TOPO
+   ========================================================= */
+
+function voltarAoTopo() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        left: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =========================================================
+   EVENTOS DOS BOTÕES
+   ========================================================= */
+
+const btnSalvar =
+    document.getElementById(
+        "btnSalvar"
+    );
+
+
+if (btnSalvar) {
+
+    btnSalvar.addEventListener(
+        "click",
+        salvarAvaliacao
+    );
+
+}
+
+
+const btnLimpar =
+    document.getElementById(
+        "btnLimpar"
+    );
+
+
+if (btnLimpar) {
+
+    btnLimpar.addEventListener(
+        "click",
+        limparFormulario
+    );
+
+}
+
+
+const btnImprimir =
+    document.getElementById(
+        "btnImprimir"
+    );
+
+
+if (btnImprimir) {
+
+    btnImprimir.addEventListener(
+        "click",
+        exportarPDF
+    );
+
+}
+
+
+const btnTopo =
+    document.getElementById(
+        "btnTopo"
+    );
+
+
+if (btnTopo) {
+
+    btnTopo.addEventListener(
+        "click",
+        voltarAoTopo
+    );
+
+}
+
+
+/* =========================================================
+   ATUALIZAÇÃO AUTOMÁTICA DOS CONTADORES
+   ========================================================= */
+
+setInterval(
+    function() {
+
+        atualizarProgresso();
+
+        atualizarContadoresSecoes();
+
+    },
+    1000
+);
+
+
+/* =========================================================
+   SALVAMENTO ANTES DE SAIR
+   ========================================================= */
+
+window.addEventListener(
+    "beforeunload",
+    function() {
+
+        salvarAutomaticamente();
+
+    }
+);
+
+
+/* =========================================================
+   SALVAMENTO QUANDO O CELULAR VAI PARA SEGUNDO PLANO
+   ========================================================= */
+
+document.addEventListener(
+    "visibilitychange",
+    function() {
+
+        if (
+            document.visibilityState ===
+            "hidden"
+        ) {
+
+            salvarAutomaticamente();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   PROTEÇÃO CONTRA ZOOM ACIDENTAL EM CAMPOS
+   ========================================================= */
+
+document.addEventListener(
+    "focusin",
+    function(event) {
+
+        const elemento =
+            event.target;
+
+
+        if (
+            elemento.matches(
+                "input, textarea, select"
+            )
+        ) {
+
+            /*
+               Mantemos font-size mínimo de 16px
+               para impedir zoom automático no iPhone.
+            */
+
+            elemento.style.fontSize =
+                "16px";
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   AJUSTE DO TECLADO VIRTUAL
+   ========================================================= */
+
+if (
+    "visualViewport" in window
+) {
+
+    window.visualViewport.addEventListener(
+        "resize",
+        function() {
+
+            /*
+               Pequeno ajuste para navegadores móveis
+               quando o teclado virtual aparece.
+            */
+
+            document.body.style.minHeight =
+                window.visualViewport.height +
+                "px";
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CONFIRMAÇÃO DE DADOS NÃO SALVOS
+   ========================================================= */
+
+let alteracoesPendentes =
+    false;
+
+
+document.addEventListener(
+    "input",
+    function() {
+
+        alteracoesPendentes =
+            true;
+
+    }
+);
+
+
+document.addEventListener(
+    "change",
+    function() {
+
+        alteracoesPendentes =
+            true;
+
+    }
+);
+
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target.closest(
+                "#btnSalvar"
+            )
+        ) {
+
+            alteracoesPendentes =
+                false;
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INDICAÇÃO VISUAL DE SALVAMENTO
+   ========================================================= */
+
+function atualizarIndicadorSalvamento() {
+
+    const botao =
+        document.getElementById(
+            "btnSalvar"
+        );
+
+
+    if (!botao) {
+        return;
+    }
+
+
+    if (alteracoesPendentes) {
+
+        botao.innerHTML =
+            "💾 Salvar avaliação";
+
+    }
+
+    else {
+
+        botao.innerHTML =
+            "✅ Avaliação salva";
+
+    }
+
+}
+
+
+document.addEventListener(
+    "input",
+    atualizarIndicadorSalvamento
+);
+
+
+document.addEventListener(
+    "change",
+    atualizarIndicadorSalvamento
+);
+
+
+/* =========================================================
+   APÓS SALVAR
+   ========================================================= */
+
+const salvarOriginal =
+    salvarAvaliacao;
+
+
+function salvarEAtualizarIndicador() {
+
+    salvarOriginal();
+
+    alteracoesPendentes =
+        false;
+
+    atualizarIndicadorSalvamento();
+
+}
+
+
+if (btnSalvar) {
+
+    btnSalvar.removeEventListener(
+        "click",
+        salvarAvaliacao
+    );
+
+
+    btnSalvar.addEventListener(
+        "click",
+        salvarEAtualizarIndicador
+    );
+
+}
+
+
+/* =========================================================
+   INDICADOR INICIAL
+   ========================================================= */
+
+setTimeout(
+    function() {
+
+        atualizarIndicadorSalvamento();
+
+    },
+    500
+);
+
+
+/* =========================================================
+   RECUPERAÇÃO AUTOMÁTICA APÓS CARREGAMENTO
+   ========================================================= */
+
+setTimeout(
+    function() {
+
+        atualizarTodosVisuais();
+
+        atualizarContadoresSecoes();
+
+        atualizarProgresso();
+
+    },
+    100
+);
+
+
+/* =========================================================
+   GARANTIA DOS 39 ITENS
+   ========================================================= */
+
+function verificarQuantidadeItens() {
+
+    const radios =
+        document.querySelectorAll(
+            'input[type="radio"][data-item]'
+        );
+
+
+    const itens =
+        new Set();
+
+
+    radios.forEach(
+        function(radio) {
+
+            if (
+                radio.dataset &&
+                radio.dataset.item
+            ) {
+
+                itens.add(
+                    radio.dataset.item
+                );
+
+            }
+
+        }
+    );
+
+
+    const quantidade =
+        itens.size;
+
+
+    const elemento =
+        document.getElementById(
+            "totalItens"
+        );
+
+
+    if (elemento) {
+
+        elemento.textContent =
+            quantidade;
+
+    }
+
+
+    if (
+        quantidade !== 39
+    ) {
+
+        console.warn(
+            "Quantidade de itens encontrada:",
+            quantidade,
+            "Esperado: 39"
+        );
+
+    }
+
+}
+
+
+setTimeout(
+    verificarQuantidadeItens,
+    200
+);
+
+
+/* =========================================================
+   PREVENÇÃO DE DUPLO TOQUE EM BOTÕES
+   ========================================================= */
+
+document.querySelectorAll(
+    "button"
+).forEach(
+    function(botao) {
+
+        botao.addEventListener(
+            "touchstart",
+            function() {
+
+                botao.style.opacity =
+                    "0.85";
+
+            },
+            {
+                passive: true
+            }
+        );
+
+
+        botao.addEventListener(
+            "touchend",
+            function() {
+
+                setTimeout(
+                    function() {
+
+                        botao.style.opacity =
+                            "";
+
+                    },
+                    100
+                );
+
+            },
+            {
+                passive: true
+            }
+        );
+
+    }
+);
+
+
+/* =========================================================
+   CORREÇÃO PARA ORIENTAÇÃO DO CELULAR
+   ========================================================= */
+
+window.addEventListener(
+    "orientationchange",
+    function() {
+
+        setTimeout(
+            function() {
+
+                atualizarProgresso();
+
+                atualizarContadoresSecoes();
+
+            },
+            300
+        );
+
+    }
+);
+
+
+/* =========================================================
+   FINALIZAÇÃO
+   ========================================================= */
+
+console.log(
+    "Ficha de Observação Clínica carregada."
+);
+
+
+console.log(
+    "Total de itens:",
+    quantidadeItens
+);
+
+
+</script>
+
+
+<!-- =============================================================
+     ESTILO ADICIONAL PARA IMPRESSÃO
+     ============================================================= -->
+
+<style>
+
+@media print {
+
+    /*
+       Oculta elementos exclusivamente
+       interativos durante a impressão.
+    */
+
+    button,
+    .actions {
+        display: none !important;
+    }
+
+
+    /*
+       Mantém os campos preenchidos visíveis.
+    */
+
+    input,
+    textarea {
+
+        color: #000000 !important;
+
+        background: #ffffff !important;
+
+    }
+
+
+    /*
+       Evita que os cards sejam divididos
+       no meio sempre que possível.
+    */
+
+    .item-card {
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+
+    /*
+       Mantém as seções organizadas.
+    */
+
+    .section-title {
+
+        break-after: avoid;
+
+        page-break-after: avoid;
+
+    }
+
+
+    /*
+       Retira efeitos de tela.
+    */
+
+    * {
+
+        box-shadow: none !important;
+
+        text-shadow: none !important;
+
+    }
+
+
+    /*
+       Garante que as cores dos indicadores
+       possam aparecer na impressão.
+    */
+
+    .answer-option {
+
+        -webkit-print-color-adjust: exact !important;
+
+        print-color-adjust: exact !important;
+
+    }
+
+}
+
+</style>
+
+
+<!-- =============================================================
+     ENCERRAMENTO DO DOCUMENTO
+     ============================================================= -->
+
+</body>
+
+</html>
